@@ -127,17 +127,94 @@
     if (note) note.textContent = "Opening times synced from Fresha.";
   }
 
-  function updateStatus(data) {
-    const state = data.opening?.state;
-    const status = data.opening?.status;
-    // Keep the last-known Closed label if Fresha cannot provide a valid current state.
-    if (!["open", "closed"].includes(state) || typeof status !== "string" || !status.trim()) return;
+  const openingDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  function readOpeningSchedule() {
+    const root = document.querySelector("[data-opening-times]");
+    if (!root) return null;
+    const schedule = {};
+    root.querySelectorAll("[data-opening-day]").forEach((row) => {
+      const day = row.dataset.openingDay;
+      const value = row.querySelector("[data-opening-time]")?.textContent?.trim();
+      if (openingDays.includes(day) && value) schedule[day] = value;
+    });
+    return openingDays.every((day) => schedule[day]) ? schedule : null;
+  }
+
+  function parseClock(value) {
+    const match = String(value || "").trim().match(/^(\\d{1,2})(?::(\\d{2}))?\\s*(AM|PM)?$/i);
+    if (!match) return null;
+    let hour = Number(match[1]);
+    const minute = Number(match[2] || 0);
+    const meridiem = (match[3] || "").toUpperCase();
+    if (minute > 59 || hour > (meridiem ? 12 : 23) || (meridiem && hour < 1)) return null;
+    if (meridiem) hour = (hour % 12) + (meridiem === "PM" ? 12 : 0);
+    return hour * 60 + minute;
+  }
+
+  function scheduleSaysOpen(schedule) {
+    if (!schedule) return null;
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      weekday: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date()).reduce((result, part) => {
+      result[part.type] = part.value;
+      return result;
+    }, {});
+    const todayIndex = openingDays.indexOf(parts.weekday);
+    const now = Number(parts.hour) * 60 + Number(parts.minute);
+
+    function rangeFor(day) {
+      const value = String(schedule[day] || "").trim();
+      if (!value || /^closed$/i.test(value)) return null;
+      const match = value.match(/^(.+?)\\s*[-–—]\\s*(.+)$/);
+      if (!match) return null;
+      const start = parseClock(match[1]);
+      const end = parseClock(match[2]);
+      return start === null || end === null ? null : { start, end };
+    }
+
+    const today = rangeFor(openingDays[todayIndex]);
+    if (today) {
+      if (today.end > today.start && now >= today.start && now < today.end) return true;
+      if (today.end <= today.start && (now >= today.start || now < today.end)) return true;
+    }
+
+    const yesterdayIndex = (todayIndex + 6) % 7;
+    const yesterday = rangeFor(openingDays[yesterdayIndex]);
+    if (yesterday && yesterday.end <= yesterday.start && now < yesterday.end) return true;
+    return false;
+  }
+
+  function applyStatus(state, source) {
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
       if (text) text.textContent = state === "open" ? "Open" : "Closed";
       node.dataset.status = state;
-      node.title = "Source: Fresha · Retrieved " + new Date(data.generatedAt).toLocaleString();
+      node.title = source;
     });
+  }
+
+  function updateStatusFromSchedule() {
+    const state = scheduleSaysOpen(readOpeningSchedule());
+    if (state !== null) applyStatus(state ? "open" : "closed", "Fallback calculated from the opening-times schedule · America/Chicago");
+  }
+
+  function updateStatus(data) {
+    const state = data.opening?.state;
+    const status = data.opening?.status;
+    // A stale last-good payload may contain yesterday's current status; use the
+    // weekly schedule instead. Fresh/refreshed Fresha status remains authoritative.
+    if (["open", "closed"].includes(state) &&
+        typeof status === "string" && status.trim() &&
+        data.cache?.state !== "stale-fallback") {
+      applyStatus(state, "Source: Fresha · Retrieved " + new Date(data.generatedAt).toLocaleString());
+      return;
+    }
+    updateStatusFromSchedule();
   }
 
   function updateRatings(data) {
@@ -186,5 +263,7 @@
     }
   }
 
+  // Set an accurate schedule-based status immediately, before the live request returns.
+  updateStatusFromSchedule();
   load();
 })();
