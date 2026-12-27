@@ -10,9 +10,17 @@
   fetch(dataUrl, { cache: "no-store" })
     .then((response) => { if (!response.ok) throw new Error("Ratings feed unavailable"); return response.json(); })
     .then((feed) => {
+      const updatedAt = Date.parse(feed.updated_at || "");
+      if (!Number.isFinite(updatedAt) || Date.now() - updatedAt > 24 * 60 * 60 * 1000) throw new Error("Ratings feed is stale");
       document.querySelectorAll("[data-stylist-rating]").forEach((node) => {
         const record = feed.stylists && feed.stylists[node.dataset.stylistRating];
-        if (!record || !Number.isFinite(Number(record.rating)) || !Number.isFinite(Number(record.reviews))) return;
+        if (!record || !Number.isFinite(Number(record.rating)) || !Number.isFinite(Number(record.reviews))) {
+          const value = node.querySelector("[data-rating-value]");
+          const stars = node.querySelector("[data-rating-stars]");
+          if (value) value.textContent = "Rating unavailable";
+          if (stars) stars.hidden = true;
+          return;
+        }
         const rating = Number(record.rating).toFixed(1);
         const count = Number(record.reviews);
         const value = node.querySelector("[data-rating-value]");
