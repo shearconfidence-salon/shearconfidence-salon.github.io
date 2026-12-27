@@ -79,7 +79,7 @@ function normalizeBusiness(records, html) {
     const existing = offerMap.get(key);
     if (!existing || (existing.category === "Featured" && offer.category !== "Featured")) offerMap.set(key, offer);
   });
-  const uniqueOffers = [...offerMap.values()].filter((offer) => offer.category !== "Featured");
+  const uniqueOffers = [...offerMap.values()];
   const uniqueEmployees = [...new Map(employees.map((e) => [e.name.toLowerCase(), e])).values()];
   const opening = extractOpeningStatus(html);
   const rating = business && business.aggregateRating ? {
