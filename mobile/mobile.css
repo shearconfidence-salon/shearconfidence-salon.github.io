@@ -174,3 +174,20 @@ html,body{background:#26242b;color:#eee8ef}
 .location-actions a{display:flex;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-width:0;border:1px solid #514957;border-radius:.75rem;background:#302d35;color:#fff;text-decoration:none;font-size:.7rem;font-weight:800}
 .location-actions a i{font-size:1.25rem}
 .location-actions a:active{background:#514052}
+
+/* Keep the mobile map contained within its location section, matching desktop. */
+.location-intro{
+  width:100%;
+  margin:0 0 1.25rem;
+  overflow:hidden;
+  border:1px solid #514957;
+  border-radius:1rem;
+}
+.location-map{
+  width:100%;
+  max-width:100%;
+  height:19rem;
+  margin:0;
+  border:0;
+  border-radius:0;
+}
