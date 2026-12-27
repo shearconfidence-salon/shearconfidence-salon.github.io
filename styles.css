@@ -114,3 +114,20 @@ footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
 
 .team-piece .stylist-rating [data-rating-count]{font-size:.68rem;font-weight:700;opacity:.9}
 .team-piece .stylist-rating [data-rating-value]{font-variant-numeric:tabular-nums}
+
+/* Native nested accordions: each service has its own expandable row. */
+.service-panel{display:grid;gap:.55rem;margin:0 1.2rem 1.25rem;padding:.85rem;background:#29242e;border:1px solid #a86b9c;border-radius:.9rem .25rem .9rem .25rem}
+.service-group,.service-accordion{display:block;border:1px solid #66546b;border-radius:.65rem;background:#38313d;overflow:hidden}
+.service-group>summary,.service-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;list-style:none;padding:.75rem .85rem;color:#fff5ff;font-weight:900}
+.service-group>summary::-webkit-details-marker,.service-accordion>summary::-webkit-details-marker{display:none}
+.service-group>summary::marker,.service-accordion>summary::marker{content:""}
+.service-group>summary{background:#493747}
+.service-accordion>summary{font-size:.86rem;font-weight:800}
+.service-accordion>summary small{display:flex;align-items:center;gap:.55rem;color:#efb9e8;font-size:.72rem;font-weight:700;text-align:right}
+.accordion-chevron{transition:transform .18s ease;color:#f3b5eb}
+details[open]>summary .accordion-chevron{transform:rotate(180deg)}
+.service-group-content{display:grid;gap:.4rem;padding:.45rem}
+.service-detail{padding:.15rem .85rem .8rem;color:#f0e6f0;font-size:.8rem}
+.service-detail a{display:inline-block;color:#ffd0f4;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.service-group>summary:focus-visible,.service-accordion>summary:focus-visible,.service-detail a:focus-visible{outline:3px solid #ffd0f4;outline-offset:-3px}
+@media(min-width:48rem){.service-panel{margin-inline:1rem}.service-group>summary,.service-accordion>summary{padding:.65rem .75rem}.service-accordion>summary{font-size:.8rem}}
