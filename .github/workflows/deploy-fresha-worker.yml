@@ -8,6 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Configure durable Fresha snapshot storage
+        env:
+          FRESHA_SNAPSHOT_KV_ID: ${{ vars.FRESHA_SNAPSHOT_KV_ID }}
+        run: |
+          if [ -z "$FRESHA_SNAPSHOT_KV_ID" ]; then
+            echo "::error::Create a Cloudflare KV namespace named FRESHA_SNAPSHOT and add its ID as the GitHub Actions repository variable FRESHA_SNAPSHOT_KV_ID."
+            exit 1
+          fi
+          sed -i "s/FRESHA_SNAPSHOT_KV_ID/$FRESHA_SNAPSHOT_KV_ID/g" worker/wrangler.toml
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
