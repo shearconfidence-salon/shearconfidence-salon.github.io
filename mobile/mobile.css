@@ -261,3 +261,16 @@ html,body{background:#26242b;color:#eee8ef}
 
 /* Keep the nail polish badge artwork aligned with the mobile Bootstrap icon scale. */
 .service-icon svg{display:block;width:1.65rem;height:1.65rem}
+
+
+/* Smaller map (2/3 height) and smaller, individually colored square shortcuts (2/3 size). */
+.location-map{height:8.47rem}
+@media(min-width:600px){.location-map{height:9.33rem}}
+.location-actions{width:max(12.65rem,calc((min(100%,26rem) - 1.65rem) * 2 / 3 + 1.65rem));max-width:100%}
+.location-actions a{gap:.15rem;font-size:.62rem;border-radius:.55rem}
+.location-actions a i{font-size:.95rem}
+.location-actions a:nth-child(1){background:#603b5a;border-color:#a86b9c}
+.location-actions a:nth-child(2){background:#405b3b;border-color:#789b69}
+.location-actions a:nth-child(3){background:#51436c;border-color:#8974b1}
+.location-actions a:nth-child(4){background:#4d3a32;border-color:#a57763}
+.location-actions a:active{filter:brightness(1.25)}

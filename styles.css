@@ -265,3 +265,16 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 /* Bootstrap-style nail polish badge icon for the Nails & waxing puzzle card. */
 .service-piece-icon{display:inline-flex;align-items:center;justify-content:center;margin-bottom:.55rem;color:#d8ffd0}
 .service-piece-icon svg{display:block;width:2rem;height:2rem}
+
+
+/* Smaller map (2/3 height) and smaller, individually colored square shortcuts (2/3 size). */
+@media(min-width:48rem){.location-map{height:clamp(8.33rem,14.33vw,12.47rem)}}
+@media(max-width:47.99rem){.location-map{height:8.47rem}}
+.location-actions{width:calc((min(100%,28rem) - 1.95rem) * 2 / 3 + 1.95rem)}
+.location-actions a{gap:.2rem;font-size:.66rem;border-radius:.6rem}
+.location-actions a i{font-size:1rem}
+.location-actions a:nth-child(1){background:#603b5a;border-color:#a86b9c}
+.location-actions a:nth-child(2){background:#405b3b;border-color:#789b69}
+.location-actions a:nth-child(3){background:#51436c;border-color:#8974b1}
+.location-actions a:nth-child(4){background:#4d3a32;border-color:#a57763}
+.location-actions a:active{filter:brightness(1.25)}
