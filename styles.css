@@ -210,3 +210,21 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
     box-shadow:0 12px 30px #0009,0 3px 8px #0006;
   }
 }
+
+
+/* Desktop location panel aligns with the centered services and team content. */
+@media (min-width:48rem){
+  .location-intro{
+    width:min(100% - 2.5rem,73rem);
+    margin:0 auto 2rem;
+    overflow:hidden;
+    border:1px solid #514957;
+    border-radius:1rem;
+  }
+  .location-map{
+    width:100%;
+    height:clamp(19rem,32vw,28rem);
+    border:0;
+    border-radius:0;
+  }
+}
