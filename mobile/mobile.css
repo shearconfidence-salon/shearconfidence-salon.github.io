@@ -77,3 +77,22 @@ html,body{background:#26242b;color:#eee8ef}
 /* Stylist profile photo sizing */
 .team-avatar{overflow:hidden;padding:0}
 .team-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+
+/* Expandable, nested service menus styled as part of each mobile puzzle tile. */
+.service-card.puzzle-menu{display:block;padding:0;overflow:visible}
+.service-card.puzzle-menu>summary{display:flex;align-items:center;gap:.8rem;padding:.8rem;cursor:pointer;list-style:none}
+.service-card.puzzle-menu>summary::-webkit-details-marker{display:none}
+.service-card.puzzle-menu>summary::marker{content:""}
+.service-card.puzzle-menu>summary>div{flex:1;min-width:0}
+.service-card.puzzle-menu .menu-chevron{transition:transform .18s ease}
+.service-card.puzzle-menu[open] .menu-chevron{transform:rotate(180deg)}
+.service-card.puzzle-menu .service-panel{margin:0 .7rem .8rem;padding:.8rem;border:1px solid #a86b9c;border-radius:.85rem .25rem .85rem .25rem;background:#29242e}
+.service-card.puzzle-menu .choice-prompt{margin:0 0 .6rem;color:#ffe2f8;font-size:.78rem;font-weight:900}
+.service-card.puzzle-menu .choice-buttons{display:grid;gap:.45rem}
+.service-card.puzzle-menu .choice-buttons button,.service-card.puzzle-menu .service-option{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:2.65rem;margin-top:.45rem;padding:.65rem .7rem;border:1px solid #79617a;border-radius:.65rem;background:#413744;color:#fff5ff;text-align:left;text-decoration:none;font:800 .78rem/1.3 Nunito,system-ui,sans-serif;cursor:pointer}
+.service-card.puzzle-menu .choice-buttons button:hover,.service-card.puzzle-menu .service-option:hover{background:#5a4056}
+.service-card.puzzle-menu .service-option span{color:#f2b9e9;font-size:.68rem;font-weight:700;text-align:right}
+.service-card.puzzle-menu .choice-back{margin:0 0 .65rem;padding:.25rem 0;border:0;background:transparent;color:#f3b5eb;font:800 .72rem Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.service-card.puzzle-menu .choice-step[hidden]{display:none!important}
+.service-card.puzzle-menu>summary:focus-visible,.service-card.puzzle-menu .choice-buttons button:focus-visible,.service-card.puzzle-menu .choice-back:focus-visible,.service-card.puzzle-menu .service-option:focus-visible{outline:3px solid #ffd0f4;outline-offset:3px}
