@@ -80,8 +80,14 @@
     serviceRoot.append(link);
   }
 
-  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      node.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) + " · " + Number(rating.count).toLocaleString() + " Fresha reviews" : "See all Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {
-      if (data.business?.address) node.textContent = data.business.address;
+  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      const value = node.querySelector("[data-business-rating-value]");
+      const count = node.querySelector("[data-business-rating-count]");
+      if (value) value.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) : "—";
+      if (count) count.textContent = rating && Number.isFinite(Number(rating.count)) ? Number(rating.count).toLocaleString() + " reviews" : "Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {
+      if (data.business?.address) {
+        node.textContent = data.business.address;
+        node.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(data.business.address);
+      }
     });
     document.querySelectorAll("[data-business-hours]").forEach((node) => {
       node.textContent = data.hours ? "Hours: " + data.hours : "";
