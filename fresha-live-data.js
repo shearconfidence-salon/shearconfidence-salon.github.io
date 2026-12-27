@@ -83,10 +83,13 @@
   function updateBusiness(data) {
     const rating = data.business?.rating;
     document.querySelectorAll("[data-business-rating]").forEach((node) => {
-      const value = node.querySelector("[data-business-rating-value]");
       const count = node.querySelector("[data-business-rating-count]");
-      if (value) value.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) : "—";
-      if (count) count.textContent = rating && Number.isFinite(Number(rating.count)) ? Number(rating.count).toLocaleString() + " reviews" : "Fresha reviews";
+      const validRating = rating &&
+        Number.isFinite(Number(rating.value)) && Number(rating.value) >= 0 && Number(rating.value) <= 5 &&
+        Number.isFinite(Number(rating.count)) && Number(rating.count) >= 0;
+      // Preserve the last-known rating/count markup whenever fresh Fresha data is unavailable.
+      if (validRating && count) count.textContent = "(" + Number(rating.count).toLocaleString() + ")";
+      if (validRating) node.setAttribute("aria-label", Number(rating.value).toFixed(1) + " out of 5 stars, " + Number(rating.count).toLocaleString() + " reviews on Fresha");
     });
     document.querySelectorAll("[data-business-address]").forEach((node) => {
       if (data.business?.address) {
@@ -125,10 +128,14 @@
   }
 
   function updateStatus(data) {
+    const state = data.opening?.state;
+    const status = data.opening?.status;
+    // Keep the last-known Closed label if Fresha cannot provide a valid current state.
+    if (!["open", "closed"].includes(state) || typeof status !== "string" || !status.trim()) return;
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
-      if (text) text.textContent = data.opening?.status || "Status unavailable";
-      node.dataset.status = data.opening?.state || "unavailable";
+      if (text) text.textContent = state === "open" ? "Open" : "Closed";
+      node.dataset.status = state;
       node.title = "Source: Fresha · Retrieved " + new Date(data.generatedAt).toLocaleString();
     });
   }
@@ -183,11 +190,6 @@
       });
     } catch (error) {
       document.documentElement.dataset.freshaData = "unavailable";
-      statusNodes.forEach((node) => {
-        const text = node.querySelector("[data-business-status-text]");
-        if (text) text.textContent = "Status unavailable";
-        node.dataset.status = "unavailable";
-      });
       if (serviceRoot) {
         const note = document.createElement("p");
         note.className = "fresha-data-note";
