@@ -65,7 +65,13 @@ function normalizeBusiness(records, html) {
       employees.push({ name: decodeEntities(node.name), role: decodeEntities(node.jobTitle || ""), id: node["@id"] || "" });
     }
   });
-  const uniqueOffers = [...new Map(offers.filter((o) => o.name && o.bookingUrl).map((o) => [o.id || o.bookingUrl, o])).values()];
+  const offerMap = new Map();
+  offers.filter((o) => o.name && o.bookingUrl).forEach((offer) => {
+    const key = offer.id || offer.bookingUrl;
+    const existing = offerMap.get(key);
+    if (!existing || (existing.category === "Featured" && offer.category !== "Featured")) offerMap.set(key, offer);
+  });
+  const uniqueOffers = [...offerMap.values()].filter((offer) => offer.category !== "Featured");
   const uniqueEmployees = [...new Map(employees.map((e) => [e.name.toLowerCase(), e])).values()];
   const opening = extractOpeningStatus(html);
   const rating = business && business.aggregateRating ? {
