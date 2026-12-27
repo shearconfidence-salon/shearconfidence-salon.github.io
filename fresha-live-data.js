@@ -244,7 +244,7 @@
       const response = await fetch(API_URL, { cache: "no-store", headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("Fresha data service returned HTTP " + response.status);
       const data = await response.json();
-      if (!Array.isArray(data.services) || !data.generatedAt) throw new Error("Fresha data response was incomplete");
+      if (!data.generatedAt) throw new Error("Fresha data response was incomplete");
       renderServices(data);
       updateBusiness(data);
       updateOpeningTimes(data);
