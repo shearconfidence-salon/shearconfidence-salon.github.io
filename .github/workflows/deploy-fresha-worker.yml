@@ -2,10 +2,6 @@ name: Deploy Fresha API Worker
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "worker/**"
-      - ".github/workflows/deploy-fresha-worker.yml"
 
 jobs:
   deploy:
