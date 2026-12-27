@@ -80,7 +80,19 @@
     serviceRoot.append(link);
   }
 
-  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      node.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) + " · " + Number(rating.count).toLocaleString() + " Fresha reviews" : "See all Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {\n      if (data.business?.address) node.textContent = data.business.address;\n    });\n  }\n\n  function updateStatus(data) {
+  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      node.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) + " · " + Number(rating.count).toLocaleString() + " Fresha reviews" : "See all Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {
+      if (data.business?.address) node.textContent = data.business.address;
+    });
+    document.querySelectorAll("[data-business-hours]").forEach((node) => {
+      node.textContent = data.hours ? "Hours: " + data.hours : "";
+      node.hidden = !data.hours;
+    });
+    const team = Array.isArray(data.team) ? data.team : [];
+    document.querySelectorAll("[data-stylist-name]").forEach((node) => {
+      const key = node.dataset.stylistName;
+      const match = team.find((person) => person.name.toLowerCase().includes(key));
+      if (match) node.textContent = match.name;
+    });\n  }\n\n  function updateStatus(data) {
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
       if (text) text.textContent = data.opening?.status || "Status unavailable";
