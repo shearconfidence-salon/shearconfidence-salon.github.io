@@ -111,3 +111,6 @@ footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
 /* Individual Fresha ratings sit immediately below each stylist portrait. */
 .team-piece .stylist-rating{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;margin:.55rem auto .25rem;color:#fff;font-size:.82rem;font-weight:900;line-height:1.15}
 .team-piece .rating-stars{color:#ffd45a;font-size:1.05rem;letter-spacing:.08em;line-height:1}
+
+.team-piece .stylist-rating [data-rating-count]{font-size:.68rem;font-weight:700;opacity:.9}
+.team-piece .stylist-rating [data-rating-value]{font-variant-numeric:tabular-nums}
