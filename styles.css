@@ -238,3 +238,25 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .location-details .location-address{width:100%;margin:0;text-align:center}
 @media(min-width:48rem){.location-map{height:clamp(12.5rem,21.5vw,18.7rem)}}
 @media(max-width:47.99rem){.location-map{height:12.7rem}.location-details{padding:.8rem 0 1rem}}
+
+
+/* Weekly opening times panel, matching the mobile page's schedule and fallback content. */
+.opening-times-card{
+  display:block;
+  width:min(100% - 2.5rem,73rem);
+  margin:1rem auto 1.7rem;
+  padding:1.35rem 1.6rem;
+  border:1px solid #5b5060;
+  border-radius:1.25rem;
+  background:linear-gradient(145deg,#343139,#302d35);
+  color:#f6f2f7;
+  box-shadow:0 4px 14px #0004;
+}
+.opening-times-card h2{margin:0 0 .9rem;color:#fff;font-size:1.4rem;font-weight:900}
+.opening-times-list{display:grid;width:100%;gap:0;margin:0;padding:0;list-style:none}
+.opening-times-list li{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:.68rem 0;border-bottom:1px solid #ffffff20;font-size:.9rem;line-height:1.35}
+.opening-times-list li:last-child{border-bottom:0}
+.opening-times-list strong{flex:0 0 auto;color:#fff;font-weight:900;text-align:left}
+.opening-times-list span{flex:1 1 auto;margin-left:auto;color:#e2d8e5;text-align:right;font-variant-numeric:tabular-nums}
+.opening-times-list .sunday strong,.opening-times-list .sunday span{font-weight:900;color:#fff}
+.opening-times-note{margin:.75rem 0 0;color:#c3b8c5;font-size:.75rem;line-height:1.4}
