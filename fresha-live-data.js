@@ -135,7 +135,7 @@
       renderServices(data);
       updateStatus(data);
       updateRatings(data);
-      document.documentElement.dataset.freshaData = data.cache?.state || "live";
+      document.documentElement.dataset.freshaData = data.cache?.state || "live";\n      const priorNote = serviceRoot?.querySelector(".fresha-data-note");\n      if (priorNote) priorNote.remove();\n      if (data.cache?.state === "stale-fallback" && serviceRoot) {\n        const note = document.createElement("p");\n        note.className = "fresha-data-note";\n        note.textContent = "Fresha could not be refreshed just now. Showing the last successfully retrieved service information.";\n        serviceRoot.prepend(note);\n      }
       document.querySelectorAll("[data-fresha-updated]").forEach((node) => {
         node.textContent = "Fresha data updated " + new Date(data.generatedAt).toLocaleTimeString();
       });
