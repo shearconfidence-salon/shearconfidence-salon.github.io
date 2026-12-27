@@ -42,3 +42,48 @@ footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
 
 /* Stylist profile photo sizing */
 .portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+
+/* Desktop team portraits: fixed circular crop with the frame above the photo */
+@media (min-width:48rem){
+  .team-piece .portrait{
+    position:relative;
+    display:block;
+    width:7.5rem;
+    height:7.5rem;
+    min-width:7.5rem;
+    min-height:7.5rem;
+    aspect-ratio:1 / 1;
+    flex:none;
+    margin:0 auto 1rem;
+    padding:0;
+    overflow:hidden;
+    isolation:isolate;
+    border:0;
+    border-radius:50%;
+    background:#29242e;
+    box-shadow:0 0 0 4px #b978ad;
+  }
+  .team-piece .portrait img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+    object-position:center;
+    border:0;
+    border-radius:0;
+    z-index:0;
+  }
+  .team-piece .portrait::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:4px solid #b978ad;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1;
+  }
+}
