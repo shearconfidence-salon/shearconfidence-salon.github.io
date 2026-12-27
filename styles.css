@@ -131,3 +131,14 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .service-detail a{display:inline-block;color:#ffd0f4;font-weight:900;text-decoration:underline;text-underline-offset:3px}
 .service-group>summary:focus-visible,.service-accordion>summary:focus-visible,.service-detail a:focus-visible{outline:3px solid #ffd0f4;outline-offset:-3px}
 @media(min-width:48rem){.service-panel{margin-inline:1rem}.service-group>summary,.service-accordion>summary{padding:.65rem .75rem}.service-accordion>summary{font-size:.8rem}}
+
+
+/* Nail and waxing subgroups inherit the green identity of their parent puzzle piece. */
+.service-piece:nth-child(2) .service-group[name="nail-wax-groups"]>summary{
+  background:#405b3b;
+  border-color:#789b69;
+  color:#f4fff0;
+}
+.service-piece:nth-child(2) .service-group[name="nail-wax-groups"]{
+  border-color:#789b69;
+}
