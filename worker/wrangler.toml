@@ -5,3 +5,9 @@ workers_dev = true
 
 [observability]
 enabled = true
+
+# The deployment workflow replaces this marker with the KV namespace ID
+# stored in the GitHub Actions variable FRESHA_SNAPSHOT_KV_ID.
+[[kv_namespaces]]
+binding = "FRESHA_SNAPSHOT"
+id = "FRESHA_SNAPSHOT_KV_ID"
