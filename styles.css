@@ -21,3 +21,21 @@ body{background:#26242b;color:#eee8ef}
 footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
 .mobile-book{background:#302d35;border-color:var(--pink)}
 @media(min-width:48rem){.team,.salon{background:#302b37}}
+
+
+/* Interactive puzzle cards and unified dark booking buttons */
+.button{background:#623b5e;color:#fff0fb;border:2px solid #b978ad;box-shadow:3px 3px 0 #17151a;border-radius:1.1rem .35rem 1.1rem .35rem}
+.button:hover,.button:focus-visible{background:#79506f;color:#fff}
+.piece{transition:transform .18s ease,filter .18s ease; text-decoration:none}
+.piece:nth-child(1){--piece:#603b5a;background:var(--piece);border:1px solid #a86b9c}
+.piece:nth-child(2){--piece:#405b3b;background:var(--piece);border:1px solid #789b69}
+.piece:nth-child(3){--piece:#51436c;background:var(--piece);border:1px solid #8974b1}
+.piece::before,.piece::after{background:var(--piece)}
+.service-piece,.team-piece{display:block;color:#fff5ff}
+.service-piece h3,.team-piece h3{color:#fff}
+.service-piece p,.team-piece p{color:#f0e6f0}
+.service-piece small,.team-piece small{display:inline-block;margin-top:.9rem;color:#ffd0f4;font-weight:900}
+.service-piece:hover,.team-piece:hover{transform:translateY(-4px);filter:brightness(1.12)}
+.service-piece:focus-visible,.team-piece:focus-visible{outline:3px solid #ffd0f4;outline-offset:5px}
+.team-piece:nth-child(2){--piece:#405b3b}
+.portrait{background:#29242e;border-color:#b978ad;color:#ffe4fa}
