@@ -177,25 +177,11 @@
       updateStatus(data);
       updateRatings(data);
       document.documentElement.dataset.freshaData = data.cache?.state || "live";
-      const priorNote = document.querySelector(".fresha-data-note");
-      if (priorNote) priorNote.remove();
-      if (data.cache?.state === "stale-fallback" && serviceRoot) {
-        const note = document.createElement("p");
-        note.className = "fresha-data-note";
-        note.textContent = "Fresha could not be refreshed just now. Showing the last successfully retrieved service information.";
-        serviceRoot.insertAdjacentElement("afterend", note);
-      }
       document.querySelectorAll("[data-fresha-updated]").forEach((node) => {
         node.textContent = "Fresha data updated " + new Date(data.generatedAt).toLocaleTimeString();
       });
     } catch (error) {
       document.documentElement.dataset.freshaData = "unavailable";
-      if (serviceRoot) {
-        const note = document.createElement("p");
-        note.className = "fresha-data-note";
-        note.textContent = "Live Fresha services are temporarily unavailable. Please use the Fresha booking page to view current services and prices.";
-        serviceRoot.insertAdjacentElement("afterend", note);
-      }
       console.warn("Unable to load live Fresha data:", error);
     }
   }
