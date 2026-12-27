@@ -20,6 +20,11 @@
         const stars = node.querySelector("[data-rating-stars]");
         if (value) value.textContent = rating;
         if (countNode) countNode.textContent = "(" + count.toLocaleString() + " reviews)";
+        if (stars) {
+          const whole = Math.floor(Number(record.rating));
+          const half = Number(record.rating) - whole >= 0.5 ? 1 : 0;
+          stars.textContent = "★".repeat(whole) + (half ? "⯪" : "") + "☆".repeat(5 - whole - half);
+        }
         node.setAttribute("aria-label", rating + " out of 5 stars, " + count + " reviews");
         if (feed.updated_at) node.title = "Source: Fresha · Updated " + new Date(feed.updated_at).toLocaleString();
         node.dataset.ratingLoaded = "true";
