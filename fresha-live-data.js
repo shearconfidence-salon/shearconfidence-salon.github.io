@@ -223,12 +223,9 @@
       const value = node.querySelector("[data-rating-value]");
       const count = node.querySelector("[data-rating-count]");
       const stars = node.querySelector("[data-rating-stars]");
-      if (!record || !Number.isFinite(Number(record.rating)) || !Number.isFinite(Number(record.reviews))) {
-        if (value) value.textContent = "Rating unavailable";
-        if (stars) stars.hidden = true;
-        if (count) count.textContent = "";
-        return;
-      }
+      // Keep the approved HTML fallback intact if this field is missing or invalid.
+      if (!record || !Number.isFinite(Number(record.rating)) || Number(record.rating) < 0 ||
+          Number(record.rating) > 5 || !Number.isInteger(Number(record.reviews)) || Number(record.reviews) < 0) return;
       const rating = Number(record.rating);
       const whole = Math.floor(rating);
       const half = rating - whole >= .5 ? 1 : 0;
