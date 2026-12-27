@@ -44,3 +44,26 @@ html,body{background:#26242b;color:#eee8ef}
 .tab-bar a{color:#b7abb9}
 .tab-bar a.active,.tab-bar a:focus{color:#ff9cf0}
 @media(min-width:600px){body{background:#211f25}.app-main{background:#26242b}}
+
+
+/* Brighter, clickable puzzle-inspired mobile cards */
+.book-btn{background:#623b5e!important;color:#fff0fb!important;border:1.5px solid #b978ad!important;box-shadow:3px 3px 0 #17151a!important}
+.book-btn:hover{background:#79506f!important;color:#fff!important}
+.service-card{position:relative;text-decoration:none;color:#fff4ff;background:#603b5a;border:1px solid #a86b9c;box-shadow:0 4px 0 #17151a;border-radius:1.15rem .35rem 1.15rem .35rem;transition:transform .18s ease,filter .18s ease}
+.service-card:nth-child(2){background:#405b3b;border-color:#789b69}
+.service-card:nth-child(3){background:#51436c;border-color:#8974b1}
+.service-card h3{color:#fff}
+.service-card p{color:#f0e6f0}
+.service-card>.bi-chevron-right{color:#ffe0fa}
+.service-card:active{transform:translateY(1px)}
+.service-card:focus-visible,.team-card:focus-visible{outline:3px solid #ffd0f4;outline-offset:4px}
+.team-section{padding-top:.7rem}
+.team-list{display:grid;gap:.75rem}
+.team-card{display:flex;align-items:center;gap:.9rem;padding:1rem;text-decoration:none;color:#fff4ff;border:1px solid #a86b9c;border-radius:1.2rem .35rem 1.2rem .35rem;background:#603b5a;box-shadow:0 4px 0 #17151a}
+.team-michelle{background:#405b3b;border-color:#789b69}
+.team-avatar{width:3.4rem;height:3.4rem;flex:none;display:grid;place-items:center;border-radius:50%;background:#29242e;border:2px solid #c58ab9;color:#ffe4fa;font:900 1.5rem Nunito,sans-serif}
+.team-card h3{margin:0 0 .2rem;color:#fff;font-size:1rem;font-weight:900}
+.team-card p{margin:0 0 .45rem;color:#f0e6f0;font-size:.76rem;line-height:1.35}
+.team-card b{font-size:.72rem;color:#ffd0f4}
+.team-card:active{transform:translateY(1px)}
+.tab-bar{grid-template-columns:repeat(5,1fr)}
