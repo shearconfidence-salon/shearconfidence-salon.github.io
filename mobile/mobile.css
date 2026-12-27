@@ -193,14 +193,17 @@ html,body{background:#26242b;color:#eee8ef}
 }
 
 
-/* Weekly opening times replace the former mobile visit card. */
+/* Weekly opening times: a full-width, rounded panel aligned with the other mobile sections. */
 .opening-times-card{
-  margin:1rem 0;
+  display:block;
+  width:100%;
+  margin:1rem 0 1.7rem;
   padding:1.25rem;
-  border:1px solid #514957;
-  border-radius:1.2rem .35rem 1.2rem .35rem;
-  background:linear-gradient(145deg,#303b2d,#393044);
+  border:1px solid #5b5060;
+  border-radius:1.25rem;
+  background:linear-gradient(145deg,#343139,#302d35);
   color:#f6f2f7;
+  box-shadow:0 4px 14px #0004;
 }
 .opening-times-card h2{
   margin:0 0 .9rem;
@@ -210,6 +213,7 @@ html,body{background:#26242b;color:#eee8ef}
 }
 .opening-times-list{
   display:grid;
+  width:100%;
   gap:0;
   margin:0;
   padding:0;
@@ -220,13 +224,25 @@ html,body{background:#26242b;color:#eee8ef}
   align-items:center;
   justify-content:space-between;
   gap:1rem;
-  padding:.62rem .15rem;
+  width:100%;
+  padding:.68rem 0;
   border-bottom:1px solid #ffffff20;
   font-size:.88rem;
   line-height:1.35;
 }
 .opening-times-list li:last-child{border-bottom:0}
-.opening-times-list strong{color:#fff;font-weight:900}
-.opening-times-list span{color:#e2d8e5;text-align:right;font-variant-numeric:tabular-nums}
+.opening-times-list strong{
+  flex:0 0 auto;
+  color:#fff;
+  font-weight:900;
+  text-align:left;
+}
+.opening-times-list span{
+  flex:1 1 auto;
+  margin-left:auto;
+  color:#e2d8e5;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
 .opening-times-list .sunday strong,.opening-times-list .sunday span{font-weight:900;color:#fff}
 .opening-times-note{margin:.75rem 0 0;color:#c3b8c5;font-size:.72rem;line-height:1.4}
