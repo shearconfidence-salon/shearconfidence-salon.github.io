@@ -120,3 +120,16 @@ html,body{background:#26242b;color:#eee8ef}
 .service-card.puzzle-menu .accordion-chevron{color:#f3b5eb;transition:transform .18s ease}
 .service-card.puzzle-menu details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .service-card.puzzle-menu .service-group>summary:focus-visible,.service-card.puzzle-menu .service-accordion>summary:focus-visible,.service-card.puzzle-menu .service-detail a:focus-visible{outline:3px solid #ffd0f4;outline-offset:-3px}
+
+
+/* Nail and waxing subgroup accordions match the green parent puzzle card. */
+.service-card.puzzle-menu:nth-child(2) .service-group[name="nail-wax-groups"]{
+  border-color:#789b69;
+}
+.service-card.puzzle-menu:nth-child(2) .service-group[name="nail-wax-groups"]>summary{
+  background:#405b3b;
+  color:#f4fff0;
+}
+.service-card.puzzle-menu:nth-child(2) .service-group[name="nail-wax-groups"] .accordion-chevron{
+  color:#d7ffd0;
+}
