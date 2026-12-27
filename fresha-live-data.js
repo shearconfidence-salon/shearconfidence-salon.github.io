@@ -98,7 +98,25 @@
       const key = node.dataset.stylistName;
       const match = team.find((person) => person.name.toLowerCase().includes(key));
       if (match) node.textContent = match.name;
-    });\n  }\n\n  function updateStatus(data) {
+    });\n  }\n\n  function updateOpeningTimes(data) {
+    const root = document.querySelector("[data-opening-times]");
+    const schedule = data.openingTimes;
+    if (!root || !schedule || typeof schedule !== "object") return;
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    if (!days.every((day) => typeof schedule[day] === "string" && schedule[day].trim())) return;
+    root.querySelectorAll("[data-opening-day]").forEach((row) => {
+      const day = row.dataset.openingDay;
+      const value = schedule[day];
+      const time = row.querySelector("[data-opening-time]");
+      if (time && value) time.textContent = value;
+    });
+    root.dataset.source = "fresha";
+    root.title = "Opening times synced from Fresha · Retrieved " + new Date(data.generatedAt).toLocaleString();
+    const note = root.parentElement.querySelector(".opening-times-note");
+    if (note) note.textContent = "Opening times synced from Fresha.";
+  }
+
+  function updateStatus(data) {
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
       if (text) text.textContent = data.opening?.status || "Status unavailable";
@@ -139,7 +157,7 @@
       const data = await response.json();
       if (!Array.isArray(data.services) || !data.generatedAt) throw new Error("Fresha data response was incomplete");
       renderServices(data);
-      updateStatus(data);
+      updateBusiness(data);\n      updateOpeningTimes(data);\n      updateStatus(data);
       updateRatings(data);
       document.documentElement.dataset.freshaData = data.cache?.state || "live";\n      const priorNote = serviceRoot?.querySelector(".fresha-data-note");\n      if (priorNote) priorNote.remove();\n      if (data.cache?.state === "stale-fallback" && serviceRoot) {\n        const note = document.createElement("p");\n        note.className = "fresha-data-note";\n        note.textContent = "Fresha could not be refreshed just now. Showing the last successfully retrieved service information.";\n        serviceRoot.prepend(note);\n      }
       document.querySelectorAll("[data-fresha-updated]").forEach((node) => {
