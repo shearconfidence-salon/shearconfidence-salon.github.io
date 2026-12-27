@@ -101,3 +101,6 @@ html,body{background:#26242b;color:#eee8ef}
 .team-photo-rating{display:flex;flex:none;flex-direction:column;align-items:center;gap:.25rem}
 .team-photo-rating .stylist-rating{display:flex;flex-direction:column;align-items:center;gap:.05rem;color:#fff;font-size:.68rem;font-weight:900;line-height:1.1}
 .team-photo-rating .rating-stars{color:#ffd45a;font-size:.78rem;letter-spacing:.04em;line-height:1}
+
+.team-photo-rating .stylist-rating [data-rating-count]{font-size:.62rem;font-weight:700;opacity:.9}
+.team-photo-rating .stylist-rating [data-rating-value]{font-variant-numeric:tabular-nums}
