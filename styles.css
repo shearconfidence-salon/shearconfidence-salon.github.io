@@ -87,3 +87,23 @@ footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
     z-index:1;
   }
 }
+
+
+/* Expanding service choices stay visually attached to the puzzle-piece cards. */
+.puzzle-menu{padding:0;overflow:visible}
+.puzzle-menu>summary{display:block;position:relative;cursor:pointer;list-style:none;padding:1.6rem;outline-offset:5px}
+.puzzle-menu>summary::-webkit-details-marker{display:none}
+.puzzle-menu>summary::marker{content:""}
+.puzzle-menu>summary small{display:inline-flex;align-items:center;gap:.4rem}
+.puzzle-menu[open]>summary small span{display:inline-block;transform:rotate(180deg)}
+.service-panel{position:relative;margin:0 1.2rem 1.25rem;padding:1rem;border:1px solid #a86b9c;border-radius:.9rem .25rem .9rem .25rem;background:#29242e;box-shadow:inset 0 1px 0 #ffffff12}
+.choice-prompt{margin:0 0 .7rem;color:#ffe2f8;font-size:.9rem;font-weight:900}
+.choice-buttons{display:grid;gap:.55rem}
+.choice-buttons button,.service-option{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:100%;min-height:2.8rem;padding:.7rem .8rem;border:1px solid #79617a;border-radius:.7rem;background:#413744;color:#fff5ff;text-align:left;text-decoration:none;font:800 .88rem/1.3 Nunito,system-ui,sans-serif;cursor:pointer}
+.choice-buttons button:hover,.service-option:hover{background:#5a4056;border-color:#d28ac5}
+.service-option{margin-top:.5rem}
+.service-option span{color:#f2b9e9;font-size:.75rem;font-weight:700;text-align:right}
+.choice-back{margin:0 0 .75rem;padding:.35rem 0;border:0;background:transparent;color:#f3b5eb;font:800 .78rem Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.choice-step[hidden]{display:none!important}
+.puzzle-menu>summary:focus-visible,.choice-buttons button:focus-visible,.choice-back:focus-visible,.service-option:focus-visible{outline:3px solid #ffd0f4;outline-offset:3px}
+@media(min-width:48rem){.puzzle-menu>summary{min-height:100%;padding:1.6rem}.service-panel{margin-inline:1rem}.service-option{font-size:.82rem}}
