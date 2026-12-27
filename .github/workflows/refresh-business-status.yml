@@ -1,0 +1,33 @@
+name: Refresh Fresha business opening status
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Read current opening status from Fresha
+        run: python .github/scripts/update-business-status.py
+      - name: Commit changed status feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/business-status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Fresha business opening status"
+            git push
+          else
+            echo "Business opening status has not changed."
+          fi
