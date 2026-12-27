@@ -257,3 +257,7 @@ html,body{background:#26242b;color:#eee8ef}
 .location-details .location-address{width:100%;margin:0;text-align:center}
 .location-map{height:12.7rem}
 @media(min-width:600px){.location-map{height:14rem}}
+
+
+/* Keep the nail polish badge artwork aligned with the mobile Bootstrap icon scale. */
+.service-icon svg{display:block;width:1.65rem;height:1.65rem}
