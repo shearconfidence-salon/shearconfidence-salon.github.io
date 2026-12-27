@@ -164,3 +164,7 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .business-status[data-status="unavailable"]>span:first-child{background:#d5a34a}
 
 .business-status>[data-business-status-text]{width:auto!important;height:auto!important;background:transparent!important;border-radius:0!important}
+
+/* Fresha live catalog fallback notice */
+.fresha-data-note{margin:.75rem 0;padding:.8rem 1rem;border:1px solid #806b48;border-radius:.75rem;background:rgba(128,107,72,.12);color:inherit;font-size:.85rem;line-height:1.45}
+.service-detail p{margin:.25rem 0 .6rem;color:inherit;opacity:.9}
