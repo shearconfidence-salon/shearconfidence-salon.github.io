@@ -142,7 +142,7 @@
   }
 
   function parseClock(value) {
-    const match = String(value || "").trim().match(/^(\\d{1,2})(?::(\\d{2}))?\\s*(AM|PM)?$/i);
+    const match = String(value || "").trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
     if (!match) return null;
     let hour = Number(match[1]);
     const minute = Number(match[2] || 0);
@@ -170,7 +170,7 @@
     function rangeFor(day) {
       const value = String(schedule[day] || "").trim();
       if (!value || /^closed$/i.test(value)) return null;
-      const match = value.match(/^(.+?)\\s*[-–—]\\s*(.+)$/);
+      const match = value.match(/^(.+?)\s*[-–—]\s*(.+)$/);
       if (!match) return null;
       const start = parseClock(match[1]);
       const end = parseClock(match[2]);
