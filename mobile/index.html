@@ -13,6 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="mobile.css">
   <script src="../device-router.js"></script>
+  <script src="../service-menu.js" defer></script>
 </head>
 <body>
 <header class="app-header">
@@ -43,11 +44,30 @@
 
   <section id="services" class="app-section">
     <div class="section-heading"><div><span class="eyebrow">WHAT WE DO</span><h2>Services</h2></div><span class="section-sparkle"><i class="bi bi-stars"></i></span></div>
-    <div class="service-list">
-      <a class="service-card" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx"><span class="service-icon pink"><i class="bi bi-scissors"></i></span><div><h3>Haircuts, styling &amp; color</h3><p>Men’s and women’s cuts, styling, and custom color.</p></div><i class="bi bi-chevron-right"></i></a>
-      <a class="service-card" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx"><span class="service-icon green"><i class="bi bi-hand-sparkles"></i></span><div><h3>Nails &amp; waxing</h3><p>Manicures, pedicures, and waxing services.</p></div><i class="bi bi-chevron-right"></i></a>
-      <a class="service-card" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx"><span class="service-icon lilac"><i class="bi bi-sun"></i></span><div><h3>Tanning</h3><p>Tanning beds in private rooms.</p></div><i class="bi bi-chevron-right"></i></a>
+    <div class="service-list service-menus">
+  <details class="service-card puzzle-menu" data-service-menu>
+    <summary><span class="service-icon pink"><i class="bi bi-scissors"></i></span><div><h3>Haircuts, styling &amp; color</h3><p>Men’s and women’s cuts, styling, and custom color.</p></div><i class="bi bi-chevron-down menu-chevron"></i></summary>
+    <div class="service-panel">
+      <div class="choice-step" data-step="start"><p class="choice-prompt">Who is the appointment for?</p><div class="choice-buttons"><button type="button" data-next="men">Men’s</button><button type="button" data-next="women">Women’s</button><button type="button" data-next="other">Color &amp; other hair services</button></div></div>
+      <div class="choice-step" data-step="men" hidden><button type="button" class="choice-back" data-back="start">← Change selection</button><p class="choice-prompt">Men’s services</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3070367">Men’s Haircut <span>$15.89 · 30 min ↗</span></a></div>
+      <div class="choice-step" data-step="women" hidden><button type="button" class="choice-back" data-back="start">← Change selection</button><p class="choice-prompt">Women’s services</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134499">Women’s Haircut <span>$15.89 · 30 min ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134507">Haircut with Shampoo &amp; Blow-Dry <span>$20.56 · 45 min ↗</span></a></div>
+      <div class="choice-step" data-step="other" hidden><button type="button" class="choice-back" data-back="start">← Change selection</button><p class="choice-prompt">More hair services</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx">Browse color, styling &amp; other services on Fresha ↗</a></div>
     </div>
+  </details>
+  <details class="service-card puzzle-menu" data-service-menu>
+    <summary><span class="service-icon green"><i class="bi bi-hand-sparkles"></i></span><div><h3>Nails &amp; waxing</h3><p>Manicures, pedicures, and waxing services.</p></div><i class="bi bi-chevron-down menu-chevron"></i></summary>
+    <div class="service-panel">
+      <div class="choice-step" data-step="start"><p class="choice-prompt">What would you like?</p><div class="choice-buttons"><button type="button" data-next="nails">Nail services</button><button type="button" data-next="waxing">Waxing</button></div></div>
+      <div class="choice-step" data-step="nails" hidden><button type="button" class="choice-back" data-back="start">← Change selection</button><p class="choice-prompt">Choose a nail service</p><div class="choice-buttons"><button type="button" data-next="pedicure">Pedicure</button><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134765">Fingernail Trim <span>$6.54 · 15 min ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx">Other nail services / manicures ↗</a></div></div>
+      <div class="choice-step" data-step="pedicure" hidden><button type="button" class="choice-back" data-back="nails">← Back to nail services</button><p class="choice-prompt">Choose a pedicure</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134759">Pedicure with Polish <span>$32.71 · 1 hr ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134757">Pedicure No Polish <span>$23.36 · 1 hr ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134491">Men’s Pedicure <span>$23.36 · 45 min ↗</span></a></div>
+      <div class="choice-step" data-step="waxing" hidden><button type="button" class="choice-back" data-back="start">← Change selection</button><p class="choice-prompt">Choose a waxing service</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134725">Brow Wax <span>$9.35 · 15 min ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134719">Lip Wax <span>$7.48 · 15 min ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3134716">Chin Wax <span>$7.48 · 15 min ↗</span></a></div>
+    </div>
+  </details>
+  <details class="service-card puzzle-menu" data-service-menu>
+    <summary><span class="service-icon lilac"><i class="bi bi-sun"></i></span><div><h3>Tanning</h3><p>Tanning beds in private rooms.</p></div><i class="bi bi-chevron-down menu-chevron"></i></summary>
+    <div class="service-panel"><p class="choice-prompt">Choose a tanning option</p><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3157335">Tanning <span>30 min · Free ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3135067">100 Minute <span>$25.64 ↗</span></a><a class="service-option" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx/booking?offerItemId=s%3A3135983">$2 Tuesday <span>$1.71 ↗</span></a></div>
+  </details>
+</div>
     <a class="wide-link" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx">View availability &amp; book <i class="bi bi-arrow-up-right"></i></a>
   </section>
 
