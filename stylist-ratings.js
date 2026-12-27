@@ -1,0 +1,38 @@
+/* Load the latest published ratings captured from each stylist public Fresha profile. */
+(() => {
+  const scriptUrl = document.currentScript && document.currentScript.src;
+  if (!scriptUrl) return;
+  const dataUrl = new URL("data/stylist-ratings.json", scriptUrl);
+  document.querySelectorAll("[data-stylist-rating]").forEach((node) => {
+    const value = node.querySelector("[data-rating-value]");
+    if (value) value.textContent = "Rating unavailable";
+  });
+  fetch(dataUrl, { cache: "no-store" })
+    .then((response) => { if (!response.ok) throw new Error("Ratings feed unavailable"); return response.json(); })
+    .then((feed) => {
+      document.querySelectorAll("[data-stylist-rating]").forEach((node) => {
+        const record = feed.stylists && feed.stylists[node.dataset.stylistRating];
+        if (!record || !Number.isFinite(Number(record.rating)) || !Number.isFinite(Number(record.reviews))) return;
+        const rating = Number(record.rating).toFixed(1);
+        const count = Number(record.reviews);
+        const value = node.querySelector("[data-rating-value]");
+        const countNode = node.querySelector("[data-rating-count]");
+        const stars = node.querySelector("[data-rating-stars]");
+        if (value) value.textContent = rating;
+        if (countNode) countNode.textContent = "(" + count.toLocaleString() + " reviews)";
+        node.setAttribute("aria-label", rating + " out of 5 stars, " + count + " reviews");
+        if (feed.updated_at) node.title = "Source: Fresha · Updated " + new Date(feed.updated_at).toLocaleString();
+        node.dataset.ratingLoaded = "true";
+      });
+    })
+    .catch(() => {
+      document.querySelectorAll("[data-stylist-rating]").forEach((node) => {
+        const value = node.querySelector("[data-rating-value]");
+        const stars = node.querySelector("[data-rating-stars]");
+        const count = node.querySelector("[data-rating-count]");
+        if (value) value.textContent = "Rating unavailable";
+        if (stars) stars.hidden = true;
+        if (count) count.textContent = "";
+      });
+    });
+})();
