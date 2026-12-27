@@ -149,7 +149,8 @@ function normalizeBusiness(records, html) {
       rating
     },
     opening,
-    hours: extractHours(html),\n    openingTimes: extractOpeningTimes(records, html),
+    hours: extractHours(html),
+    openingTimes: extractOpeningTimes(records, html),
     categories: [...new Set(uniqueOffers.map((offer) => offer.category))],
     services: uniqueOffers,
     team: uniqueEmployees,
