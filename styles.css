@@ -155,3 +155,10 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .directions-link{display:inline-flex;align-items:center;justify-content:center;min-height:2.7rem;padding:.6rem 1rem;border:1px solid #b978ad;border-radius:.7rem;background:#623b5e;color:#fff0fb;font-weight:900}
 .location-map{display:block;width:100%;height:clamp(17rem,32vw,25rem);border:1px solid #514957;border-radius:1rem}
 @media(max-width:47.99rem){.location-layout{grid-template-columns:1fr}.location-intro{padding:.85rem 0 1.5rem}.location-details{gap:.65rem;padding:1rem}.location-map{height:17rem}}
+
+/* Fresha-sourced live opening status */
+.business-status{display:inline-flex;align-items:center;gap:.5rem;font-weight:800}
+.business-status>span:first-child{width:.58rem;height:.58rem;flex:none;border-radius:50%;background:#aaa}
+.business-status[data-status="open"]>span:first-child{background:#45c46b}
+.business-status[data-status="closed"]>span:first-child{background:#aaa}
+.business-status[data-status="unavailable"]>span:first-child{background:#d5a34a}
