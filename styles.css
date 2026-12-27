@@ -186,3 +186,27 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .location-actions a i{font-size:1.35rem}
 .location-actions a:active{background:#514052}
 @media(max-width:47.99rem){.location-map{height:19rem}.location-details{width:calc(100% - 2rem);padding:1.1rem 0 1.35rem}}
+
+
+/* Desktop service menus float beneath their puzzle card without resizing the grid. */
+@media (min-width:48rem){
+  .services.service-menus{align-items:start}
+  .service-menus>.puzzle-menu{
+    position:relative;
+    align-self:start;
+    z-index:1;
+  }
+  .service-menus>.puzzle-menu[open]{z-index:40}
+  .service-menus>.puzzle-menu>.service-panel{
+    position:absolute;
+    top:calc(100% + .65rem);
+    left:1rem;
+    right:1rem;
+    z-index:41;
+    max-height:min(68vh,42rem);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    margin:0;
+    box-shadow:0 12px 30px #0009,0 3px 8px #0006;
+  }
+}
