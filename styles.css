@@ -260,3 +260,8 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .opening-times-list span{flex:1 1 auto;margin-left:auto;color:#e2d8e5;text-align:right;font-variant-numeric:tabular-nums}
 .opening-times-list .sunday strong,.opening-times-list .sunday span{font-weight:900;color:#fff}
 .opening-times-note{margin:.75rem 0 0;color:#c3b8c5;font-size:.75rem;line-height:1.4}
+
+
+/* Bootstrap-style nail polish badge icon for the Nails & waxing puzzle card. */
+.service-piece-icon{display:inline-flex;align-items:center;justify-content:center;margin-bottom:.55rem;color:#d8ffd0}
+.service-piece-icon svg{display:block;width:2rem;height:2rem}
