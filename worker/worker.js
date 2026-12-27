@@ -45,7 +45,7 @@ function extractOpeningTimes(records, html) {
     return days.find((day) => day.toLowerCase() === name) || null;
   };
   const formatTime = (value) => {
-    const match = String(value || "").match(/^(\\d{1,2}):(\\d{2})$/);
+    const match = String(value || "").match(/^(\d{1,2}):(\d{2})$/);
     if (!match) return String(value || "");
     const hour = Number(match[1]);
     const suffix = hour >= 12 ? "PM" : "AM";
@@ -75,15 +75,15 @@ function extractOpeningTimes(records, html) {
   if (marker >= 0) {
     const section = html.slice(marker, marker + 24000);
     const text = decodeEntities(section
-      .replace(/<br\\b[^>]*>/gi, " ")
-      .replace(/<\\/(?:li|p|div|h[1-6])>/gi, " ")
+      .replace(/<br\b[^>]*>/gi, " ")
+      .replace(/<\/(?:li|p|div|h[1-6])>/gi, " ")
       .replace(/<[^>]*>/g, " ")
-      .replace(/\\s+/g, " "));
-    const pattern = /\\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b\\s*(Closed|\\d{1,2}:?\\d{0,2}\\s*[AP]M\\s*[-–]\\s*\\d{1,2}:?\\d{0,2}\\s*[AP]M)/gi;
+      .replace(/\s+/g, " "));
+    const pattern = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b\s*(Closed|\d{1,2}:?\d{0,2}\s*[AP]M\s*[-–]\s*\d{1,2}:?\d{0,2}\s*[AP]M)/gi;
     let match;
     while ((match = pattern.exec(text))) {
       const day = days.find((candidate) => candidate.toLowerCase() === match[1].toLowerCase());
-      if (day) result[day] = match[2].replace(/\\s*[-–]\\s*/, " - ").replace(/\\s+/g, " ").trim();
+      if (day) result[day] = match[2].replace(/\s*[-–]\s*/, " - ").replace(/\s+/g, " ").trim();
     }
   }
   return days.every((day) => result[day]) ? result : null;
