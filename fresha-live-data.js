@@ -80,10 +80,15 @@
     serviceRoot.append(link);
   }
 
-  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      const value = node.querySelector("[data-business-rating-value]");
+  function updateBusiness(data) {
+    const rating = data.business?.rating;
+    document.querySelectorAll("[data-business-rating]").forEach((node) => {
+      const value = node.querySelector("[data-business-rating-value]");
       const count = node.querySelector("[data-business-rating-count]");
       if (value) value.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) : "—";
-      if (count) count.textContent = rating && Number.isFinite(Number(rating.count)) ? Number(rating.count).toLocaleString() + " reviews" : "Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {
+      if (count) count.textContent = rating && Number.isFinite(Number(rating.count)) ? Number(rating.count).toLocaleString() + " reviews" : "Fresha reviews";
+    });
+    document.querySelectorAll("[data-business-address]").forEach((node) => {
       if (data.business?.address) {
         node.textContent = data.business.address;
         node.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(data.business.address);
@@ -98,7 +103,10 @@
       const key = node.dataset.stylistName;
       const match = team.find((person) => person.name.toLowerCase().includes(key));
       if (match) node.textContent = match.name;
-    });\n  }\n\n  function updateOpeningTimes(data) {
+    });
+  }
+
+  function updateOpeningTimes(data) {
     const root = document.querySelector("[data-opening-times]");
     const schedule = data.openingTimes;
     if (!root || !schedule || typeof schedule !== "object") return;
@@ -157,9 +165,19 @@
       const data = await response.json();
       if (!Array.isArray(data.services) || !data.generatedAt) throw new Error("Fresha data response was incomplete");
       renderServices(data);
-      updateBusiness(data);\n      updateOpeningTimes(data);\n      updateStatus(data);
+      updateBusiness(data);
+      updateOpeningTimes(data);
+      updateStatus(data);
       updateRatings(data);
-      document.documentElement.dataset.freshaData = data.cache?.state || "live";\n      const priorNote = serviceRoot?.querySelector(".fresha-data-note");\n      if (priorNote) priorNote.remove();\n      if (data.cache?.state === "stale-fallback" && serviceRoot) {\n        const note = document.createElement("p");\n        note.className = "fresha-data-note";\n        note.textContent = "Fresha could not be refreshed just now. Showing the last successfully retrieved service information.";\n        serviceRoot.prepend(note);\n      }
+      document.documentElement.dataset.freshaData = data.cache?.state || "live";
+      const priorNote = serviceRoot?.querySelector(".fresha-data-note");
+      if (priorNote) priorNote.remove();
+      if (data.cache?.state === "stale-fallback" && serviceRoot) {
+        const note = document.createElement("p");
+        note.className = "fresha-data-note";
+        note.textContent = "Fresha could not be refreshed just now. Showing the last successfully retrieved service information.";
+        serviceRoot.prepend(note);
+      }
       document.querySelectorAll("[data-fresha-updated]").forEach((node) => {
         node.textContent = "Fresha data updated " + new Date(data.generatedAt).toLocaleTimeString();
       });
