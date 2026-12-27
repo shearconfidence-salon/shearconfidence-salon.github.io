@@ -17,7 +17,7 @@ The website source and Worker are committed, but the live API cannot be deployed
 3. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
-4. Run **Actions → Deploy Fresha API Worker → Run workflow** (or push a change under `worker/`).
+4. Run **Actions → Deploy Fresha API Worker → Run workflow**.
 5. After deployment, configure the Worker custom domain `api.shearconfidence.com` in Cloudflare, or use the assigned `workers.dev` URL.
 6. If using the `workers.dev` URL, update the default API URL in `fresha-live-data.js` to that exact URL plus `/api/site-data`. If using the custom domain, the default URL is already set.
 
