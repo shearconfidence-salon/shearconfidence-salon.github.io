@@ -96,3 +96,8 @@ html,body{background:#26242b;color:#eee8ef}
 .service-card.puzzle-menu .choice-back{margin:0 0 .65rem;padding:.25rem 0;border:0;background:transparent;color:#f3b5eb;font:800 .72rem Nunito,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .service-card.puzzle-menu .choice-step[hidden]{display:none!important}
 .service-card.puzzle-menu>summary:focus-visible,.service-card.puzzle-menu .choice-buttons button:focus-visible,.service-card.puzzle-menu .choice-back:focus-visible,.service-card.puzzle-menu .service-option:focus-visible{outline:3px solid #ffd0f4;outline-offset:3px}
+
+/* Stylist ratings stay directly beneath the circular profile photos on mobile. */
+.team-photo-rating{display:flex;flex:none;flex-direction:column;align-items:center;gap:.25rem}
+.team-photo-rating .stylist-rating{display:flex;flex-direction:column;align-items:center;gap:.05rem;color:#fff;font-size:.68rem;font-weight:900;line-height:1.1}
+.team-photo-rating .rating-stars{color:#ffd45a;font-size:.78rem;letter-spacing:.04em;line-height:1}
