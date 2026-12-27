@@ -104,3 +104,19 @@ html,body{background:#26242b;color:#eee8ef}
 
 .team-photo-rating .stylist-rating [data-rating-count]{font-size:.62rem;font-weight:700;opacity:.9}
 .team-photo-rating .stylist-rating [data-rating-value]{font-variant-numeric:tabular-nums}
+
+/* Native nested service accordions on mobile; service names are expandable rows, not buttons. */
+.service-card.puzzle-menu .service-panel{display:grid;gap:.5rem;margin:0 .7rem .8rem;padding:.65rem;background:#29242e;border:1px solid #a86b9c;border-radius:.85rem .25rem .85rem .25rem}
+.service-card.puzzle-menu .service-group,.service-card.puzzle-menu .service-accordion{display:block;border:1px solid #66546b;border-radius:.6rem;background:#38313d;overflow:hidden}
+.service-card.puzzle-menu .service-group>summary,.service-card.puzzle-menu .service-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.65rem .7rem;color:#fff5ff;cursor:pointer;list-style:none;font-weight:900}
+.service-card.puzzle-menu .service-group>summary::-webkit-details-marker,.service-card.puzzle-menu .service-accordion>summary::-webkit-details-marker{display:none}
+.service-card.puzzle-menu .service-group>summary::marker,.service-card.puzzle-menu .service-accordion>summary::marker{content:""}
+.service-card.puzzle-menu .service-group>summary{background:#493747;font-size:.8rem}
+.service-card.puzzle-menu .service-accordion>summary{font-size:.75rem}
+.service-card.puzzle-menu .service-accordion>summary small{display:flex;align-items:center;gap:.4rem;color:#efb9e8;font-size:.65rem;font-weight:700;text-align:right}
+.service-card.puzzle-menu .service-group-content{display:grid;gap:.35rem;padding:.4rem}
+.service-card.puzzle-menu .service-detail{padding:.1rem .7rem .65rem;color:#f0e6f0;font-size:.74rem}
+.service-card.puzzle-menu .service-detail a{color:#ffd0f4;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.service-card.puzzle-menu .accordion-chevron{color:#f3b5eb;transition:transform .18s ease}
+.service-card.puzzle-menu details[open]>summary .accordion-chevron{transform:rotate(180deg)}
+.service-card.puzzle-menu .service-group>summary:focus-visible,.service-card.puzzle-menu .service-accordion>summary:focus-visible,.service-card.puzzle-menu .service-detail a:focus-visible{outline:3px solid #ffd0f4;outline-offset:-3px}
