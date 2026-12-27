@@ -248,8 +248,33 @@ export default {
     if (!snapshotStore) return jsonResponse({ error: "Durable Fresha snapshot storage is not configured" }, 503);
     let stale = null;
     try { stale = await snapshotStore.get("site-data", "json"); } catch (_) {}
-    const age = stale ? Date.now() - Date.parse(stale.generatedAt) : Infinity;
-    if (stale && Number.isFinite(age) && age >= 0 && age < 5 * 60 * 1000) {
+    // Seed the shared store with the currently approved design fallbacks before
+    // the first Fresha request. The seed is deliberately treated as stale so
+    // the Worker still attempts a live refresh immediately.
+    if (!stale) {
+      stale = {
+        source: "Approved website fallback",
+        generatedAt: "2026-12-27T00:00:00.000Z",
+        business: { name: "Shear Confidence", rating: { value: 5.0, count: 719 } },
+        opening: { state: "unknown", status: null },
+        openingTimes: {
+          Monday: "Closed",
+          Tuesday: "9:00 AM - 5:30 PM",
+          Wednesday: "9:00 AM - 5:00 PM",
+          Thursday: "9:00 AM - 5:30 PM",
+          Friday: "9:00 AM - 5:00 PM",
+          Saturday: "Closed",
+          Sunday: "Closed"
+        },
+        stylists: {
+          dyanna: { rating: 5.0, reviews: 386, url: STYLIST_URLS.dyanna },
+          michelle: { rating: 5.0, reviews: 336, url: STYLIST_URLS.michelle }
+        }
+      };
+      try { await snapshotStore.put("site-data", JSON.stringify(stale)); } catch (_) {}
+    }
+    const age = Date.now() - Date.parse(stale.generatedAt);
+    if (Number.isFinite(age) && age >= 0 && age < 5 * 60 * 1000) {
       return jsonResponse({ ...stale, cache: { state: "fresh", ageSeconds: Math.round(age / 1000) } });
     }
 
