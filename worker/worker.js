@@ -180,16 +180,21 @@ async function fetchStylistRating(url) {
       if (!result && node.aggregateRating) {
         result = {
           rating: Number(node.aggregateRating.ratingValue),
-          reviews: Number(node.aggregateRating.reviewCount),
+          reviews: Number(String(node.aggregateRating.reviewCount).replace(/,/g, "")),
           url
         };
       }
     });
+    // Fresha's current public profile pages expose the canonical rating and vote
+    // count in the description even when aggregateRating is absent from JSON-LD.
     if (!result) {
-      const ratingMatch = html.match(/"ratingValue"\s*:\s*"?([\d.]+)"?/);
-      const countMatch = html.match(/"reviewCount"\s*:\s*"?([\d,]+)"?/);
-      if (ratingMatch && countMatch) result = { rating: Number(ratingMatch[1]), reviews: Number(countMatch[1].replace(/,/g, "")), url };
+      const description = html.match(/<meta\\b[^>]*(?:name|property)=[\"'](?:description|og:description)[\"'][^>]*content=[\"']([^\"']+)[\"']/i);
+      const text = decodeEntities(description?.[1] || "");
+      const match = text.match(/Rated\\s+([0-5](?:\\.\\d+)?)\\s+from\\s+([\\d,]+)\\s+reviews?/i);
+      if (match) result = { rating: Number(match[1]), reviews: Number(match[2].replace(/,/g, "")), url };
     }
+    if (!result || !Number.isFinite(result.rating) || result.rating < 0 || result.rating > 5 ||
+        !Number.isInteger(result.reviews) || result.reviews < 0) return null;
     return result;
   } catch (_) { return null; }
 }
@@ -237,23 +242,51 @@ export default {
     if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405);
     if (url.pathname !== "/api/site-data" && url.pathname !== "/") return jsonResponse({ error: "Not found" }, 404);
 
-    const cache = caches.default;
-    const cacheKey = new Request(new URL("/__fresha-cache-v1", request.url).toString());
-    const cached = await cache.match(cacheKey);
+    // KV is the durable, shared last-known-good snapshot for every visitor/device.
+    // Cache API alone is not durable and may be evicted, so it is not the source of fallback truth.
+    const snapshotStore = env.FRESHA_SNAPSHOT;
+    if (!snapshotStore) return jsonResponse({ error: "Durable Fresha snapshot storage is not configured" }, 503);
     let stale = null;
-    if (cached) {
-      try { stale = await cached.json(); } catch (_) {}
-      const age = stale ? Date.now() - Date.parse(stale.generatedAt) : Infinity;
-      if (stale && Number.isFinite(age) && age >= 0 && age < 5 * 60 * 1000) {
-        return jsonResponse({ ...stale, cache: { state: "fresh", ageSeconds: Math.round(age / 1000) } });
-      }
+    try { stale = await snapshotStore.get("site-data", "json"); } catch (_) {}
+    const age = stale ? Date.now() - Date.parse(stale.generatedAt) : Infinity;
+    if (stale && Number.isFinite(age) && age >= 0 && age < 5 * 60 * 1000) {
+      return jsonResponse({ ...stale, cache: { state: "fresh", ageSeconds: Math.round(age / 1000) } });
     }
 
     try {
-      const fresh = await buildPayload();
-      ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(fresh), {
-        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" }
-      })));
+      const fetched = await buildPayload();
+      // Replace each saved field only with a complete, validated fresh value.
+      // Missing profile ratings or hours never erase the previously approved fallback.
+      const validRating = (r) => r && Number.isFinite(Number(r.value)) &&
+        Number(r.value) >= 0 && Number(r.value) <= 5 &&
+        Number.isInteger(Number(r.count)) && Number(r.count) >= 0;
+      const validStylist = (r) => r && Number.isFinite(Number(r.rating)) &&
+        Number(r.rating) >= 0 && Number(r.rating) <= 5 &&
+        Number.isInteger(Number(r.reviews)) && Number(r.reviews) >= 0;
+      const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      const validHours = (h) => h && days.every((day) => typeof h[day] === "string" && h[day].trim());
+      const fresh = {
+        ...stale,
+        ...fetched,
+        business: {
+          ...(stale?.business || {}),
+          ...(fetched.business || {}),
+          rating: validRating(fetched.business?.rating) ? fetched.business.rating : stale?.business?.rating || null
+        },
+        opening: ["open", "closed"].includes(fetched.opening?.state) && fetched.opening?.status
+          ? fetched.opening : stale?.opening || fetched.opening,
+        openingTimes: validHours(fetched.openingTimes) ? fetched.openingTimes : stale?.openingTimes || null,
+        stylists: {
+          ...(stale?.stylists || {}),
+          dyanna: validStylist(fetched.stylists?.dyanna) ? fetched.stylists.dyanna : stale?.stylists?.dyanna || null,
+          michelle: validStylist(fetched.stylists?.michelle) ? fetched.stylists.michelle : stale?.stylists?.michelle || null
+        },
+        services: Array.isArray(fetched.services) && fetched.services.length ? fetched.services : stale?.services || []
+      };
+      if (!fresh.services.length) throw new Error("No valid service catalog or saved catalog is available");
+      // Persist the refreshed snapshot as the new site-wide fallback. KV has no
+      // expiry here: it remains authoritative until a later valid refresh replaces it.
+      await snapshotStore.put("site-data", JSON.stringify(fresh));
       return jsonResponse({ ...fresh, cache: { state: "refreshed", ageSeconds: 0 } });
     } catch (error) {
       if (stale) {
