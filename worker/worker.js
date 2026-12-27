@@ -37,6 +37,58 @@ function extractOpeningStatus(html) {
   return { status: label || null, state };
 }
 
+function extractOpeningTimes(records, html) {
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const result = {};
+  const dayName = (value) => {
+    const name = String(value || "").split("/").pop().split("#").pop().toLowerCase();
+    return days.find((day) => day.toLowerCase() === name) || null;
+  };
+  const formatTime = (value) => {
+    const match = String(value || "").match(/^(\\d{1,2}):(\\d{2})$/);
+    if (!match) return String(value || "");
+    const hour = Number(match[1]);
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+    return displayHour + (match[2] === "00" ? ":00" : ":" + match[2]) + " " + suffix;
+  };
+
+  walk(records, (node) => {
+    const specs = node.openingHoursSpecification
+      ? (Array.isArray(node.openingHoursSpecification) ? node.openingHoursSpecification : [node.openingHoursSpecification])
+      : [];
+    specs.forEach((spec) => {
+      const dayValues = Array.isArray(spec.dayOfWeek) ? spec.dayOfWeek : [spec.dayOfWeek];
+      dayValues.forEach((rawDay) => {
+        const day = dayName(rawDay);
+        if (!day) return;
+        result[day] = spec.opens && spec.closes
+          ? formatTime(spec.opens) + " - " + formatTime(spec.closes)
+          : "Closed";
+      });
+    });
+  });
+  if (days.every((day) => result[day])) return result;
+
+  // Fresha currently publishes its weekly schedule in the visible "Opening times" section.
+  const marker = html.toLowerCase().indexOf("opening times");
+  if (marker >= 0) {
+    const section = html.slice(marker, marker + 24000);
+    const text = decodeEntities(section
+      .replace(/<br\\b[^>]*>/gi, " ")
+      .replace(/<\\/(?:li|p|div|h[1-6])>/gi, " ")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\\s+/g, " "));
+    const pattern = /\\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b\\s*(Closed|\\d{1,2}:?\\d{0,2}\\s*[AP]M\\s*[-–]\\s*\\d{1,2}:?\\d{0,2}\\s*[AP]M)/gi;
+    let match;
+    while ((match = pattern.exec(text))) {
+      const day = days.find((candidate) => candidate.toLowerCase() === match[1].toLowerCase());
+      if (day) result[day] = match[2].replace(/\\s*[-–]\\s*/, " - ").replace(/\\s+/g, " ").trim();
+    }
+  }
+  return days.every((day) => result[day]) ? result : null;
+}
+
 function extractHours(html) {
   const match = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
   if (!match) return null;
@@ -97,7 +149,7 @@ function normalizeBusiness(records, html) {
       rating
     },
     opening,
-    hours: extractHours(html),
+    hours: extractHours(html),\n    openingTimes: extractOpeningTimes(records, html),
     categories: [...new Set(uniqueOffers.map((offer) => offer.category))],
     services: uniqueOffers,
     team: uniqueEmployees,
