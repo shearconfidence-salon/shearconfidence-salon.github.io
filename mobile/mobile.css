@@ -246,3 +246,15 @@ html,body{background:#26242b;color:#eee8ef}
 }
 .opening-times-list .sunday strong,.opening-times-list .sunday span{font-weight:900;color:#fff}
 .opening-times-note{margin:.75rem 0 0;color:#c3b8c5;font-size:.72rem;line-height:1.4}
+
+
+/* Compact top location header: live rating and status share one row. */
+.location-details{gap:.45rem;padding:.8rem .75rem 1rem}
+.location-rating-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem}
+.business-review{display:inline-flex;flex-direction:row;align-items:center;gap:.3rem;line-height:1}
+.business-review-stars{font-size:1.08rem;letter-spacing:.035em}
+.business-review-count{font-size:.84rem;font-weight:900;opacity:1}
+.location-details .business-status{font-size:.78rem}
+.location-details .location-address{width:100%;margin:0;text-align:center}
+.location-map{height:12.7rem}
+@media(min-width:600px){.location-map{height:14rem}}
