@@ -38,6 +38,14 @@ function extractOpeningStatus(html) {
   return { status: label || null, state };
 }
 
+function extractHours(html) {
+  const match = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
+  if (!match) return null;
+  const description = decodeEntities(match[1]);
+  const hours = description.match(/(?:Open|Opens)\s+(.+?)(?:;|\.|$)/i);
+  return hours ? hours[1].trim() : null;
+}
+
 function normalizeBusiness(records, html) {
   let business = null;
   const offers = [];
