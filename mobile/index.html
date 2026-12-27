@@ -13,7 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="mobile.css">
   <script src="../device-router.js"></script>
-  <script src="../stylist-ratings.js" defer></script>
+  <script src="../stylist-ratings.js" defer></script><script src="../business-status.js" defer></script>
 </head>
 <body>
 <header class="app-header">
@@ -27,7 +27,7 @@
   <section class="location-intro" aria-label="Salon location">
     <div class="location-details">
       <a class="fresha-reviews" href="https://www.fresha.com/a/shear-confidence-fayette-106-east-7th-street-vtdhahzx">See all reviews</a>
-      <span class="business-status"><span aria-hidden="true"></span>Closed</span>
+      <span class="business-status" data-business-status aria-live="polite"><span aria-hidden="true"></span><span data-business-status-text>Status loading…</span></span>
       <address>106 East 7th Street, Fayette</address>
       <a class="directions-link" href="https://maps.google.com/?daddr=106%20East%207th%20Street%2C%20Fayette%2C%2052142%2C%20Iowa" target="_blank" rel="noopener">Get directions ↗</a>
     </div>
