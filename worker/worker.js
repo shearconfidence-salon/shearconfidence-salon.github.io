@@ -3,7 +3,6 @@ const STYLIST_URLS = {
   dyanna: "https://www.fresha.com/p/dyanna-mcgrane-2190899",
   michelle: "https://www.fresha.com/p/michelle-whitlock-2190900"
 };
-const CACHE_KEY = new Request("https://fresha-cache.internal/site-data-v1");
 
 function walk(value, visit) {
   if (!value || typeof value !== "object") return;
@@ -186,7 +185,8 @@ export default {
     if (url.pathname !== "/api/site-data" && url.pathname !== "/") return jsonResponse({ error: "Not found" }, 404);
 
     const cache = caches.default;
-    const cached = await cache.match(CACHE_KEY);
+    const cacheKey = new Request(new URL("/__fresha-cache-v1", request.url).toString());
+    const cached = await cache.match(cacheKey);
     let stale = null;
     if (cached) {
       try { stale = await cached.json(); } catch (_) {}
@@ -198,7 +198,7 @@ export default {
 
     try {
       const fresh = await buildPayload();
-      ctx.waitUntil(cache.put(CACHE_KEY, new Response(JSON.stringify(fresh), {
+      ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(fresh), {
         headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400" }
       })));
       return jsonResponse({ ...fresh, cache: { state: "refreshed", ageSeconds: 0 } });
