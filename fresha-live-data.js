@@ -66,7 +66,7 @@
           }).join("")}</div>
         </details>`;
       }).join("");
-      const isMobile = document.documentElement.classList.contains("mobile-site");
+      const isMobile = !!serviceRoot.closest(".service-list");
       return `<details class="${isMobile ? "service-card" : "piece service-piece"} puzzle-menu">
         <summary>${isMobile
           ? `<span class="service-icon ${group.tone}"><i class="bi ${group.tone === "green" ? "bi-hand-sparkles" : group.tone === "lilac" ? "bi-sun" : "bi-scissors"}"></i></span><div><h3>${escapeHtml(group.title)}</h3><p>${escapeHtml(group.description)}</p><small>Explore services</small></div><i class="bi bi-chevron-down menu-chevron"></i>`
@@ -80,7 +80,7 @@
     serviceRoot.append(link);
   }
 
-  function updateStatus(data) {
+  function updateBusiness(data) {\n    const rating = data.business?.rating;\n    document.querySelectorAll("[data-business-rating]").forEach((node) => {\n      node.textContent = rating && Number.isFinite(Number(rating.value)) ? Number(rating.value).toFixed(1) + " · " + Number(rating.count).toLocaleString() + " Fresha reviews" : "See all Fresha reviews";\n    });\n    document.querySelectorAll("[data-business-address]").forEach((node) => {\n      if (data.business?.address) node.textContent = data.business.address;\n    });\n  }\n\n  function updateStatus(data) {
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
       if (text) text.textContent = data.opening?.status || "Status unavailable";
