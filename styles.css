@@ -278,3 +278,10 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .location-actions a:nth-child(3){background:#51436c;border-color:#8974b1}
 .location-actions a:nth-child(4){background:#4d3a32;border-color:#a57763}
 .location-actions a:active{filter:brightness(1.25)}
+
+
+/* Section titles in lighter tints of the muted palette, none matching the panels under it. */
+#services h2{color:#a57763}
+#team h2{color:#8974b1}
+#salon h2{color:#789b69}
+#opening-times-title{color:#a86b9c}
