@@ -39,3 +39,6 @@ footer{background:#302d35;color:#e9e0e9;border-color:var(--green)}
 .service-piece:focus-visible,.team-piece:focus-visible{outline:3px solid #ffd0f4;outline-offset:5px}
 .team-piece:nth-child(2){--piece:#405b3b}
 .portrait{background:#29242e;border-color:#b978ad;color:#ffe4fa}
+
+/* Stylist profile photo sizing */
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%}
