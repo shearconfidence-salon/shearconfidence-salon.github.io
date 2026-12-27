@@ -34,7 +34,7 @@
   function renderServices(data) {
     if (!serviceRoot || !Array.isArray(data.services) || !data.services.length) return;
     const categories = new Map();
-    data.services.filter((s) => s.available !== false && s.category !== "Featured").forEach((service) => {
+    data.services.filter((s) => s.available !== false).forEach((service) => {
       const category = service.category || "Other services";
       if (!categories.has(category)) categories.set(category, []);
       categories.get(category).push(service);
