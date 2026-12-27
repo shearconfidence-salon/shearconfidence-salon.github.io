@@ -188,9 +188,9 @@ async function fetchStylistRating(url) {
     // Fresha's current public profile pages expose the canonical rating and vote
     // count in the description even when aggregateRating is absent from JSON-LD.
     if (!result) {
-      const description = html.match(/<meta\\b[^>]*(?:name|property)=[\"'](?:description|og:description)[\"'][^>]*content=[\"']([^\"']+)[\"']/i);
+      const description = html.match(/<meta\b[^>]*(?:name|property)=[\"'](?:description|og:description)[\"'][^>]*content=[\"']([^\"']+)[\"']/i);
       const text = decodeEntities(description?.[1] || "");
-      const match = text.match(/Rated\\s+([0-5](?:\\.\\d+)?)\\s+from\\s+([\\d,]+)\\s+reviews?/i);
+      const match = text.match(/Rated\s+([0-5](?:\.\d+)?)\s+from\s+([\d,]+)\s+reviews?/i);
       if (match) result = { rating: Number(match[1]), reviews: Number(match[2].replace(/,/g, "")), url };
     }
     if (!result || !Number.isFinite(result.rating) || result.rating < 0 || result.rating > 5 ||
@@ -271,11 +271,20 @@ export default {
         business: {
           ...(stale?.business || {}),
           ...(fetched.business || {}),
+          name: fetched.business?.name || stale?.business?.name || "Shear Confidence",
+          description: fetched.business?.description || stale?.business?.description || "",
+          address: fetched.business?.address || stale?.business?.address || null,
+          phone: fetched.business?.phone || stale?.business?.phone || null,
           rating: validRating(fetched.business?.rating) ? fetched.business.rating : stale?.business?.rating || null
         },
         opening: ["open", "closed"].includes(fetched.opening?.state) && fetched.opening?.status
           ? fetched.opening : stale?.opening || fetched.opening,
+        hours: fetched.hours || stale?.hours || null,
         openingTimes: validHours(fetched.openingTimes) ? fetched.openingTimes : stale?.openingTimes || null,
+        categories: Array.isArray(fetched.categories) && fetched.categories.length ? fetched.categories : stale?.categories || [],
+        team: Array.isArray(fetched.team) && fetched.team.length ? fetched.team : stale?.team || [],
+        bookingUrl: fetched.bookingUrl || stale?.bookingUrl || null,
+        reviewsUrl: fetched.reviewsUrl || stale?.reviewsUrl || null,
         stylists: {
           ...(stale?.stylists || {}),
           dyanna: validStylist(fetched.stylists?.dyanna) ? fetched.stylists.dyanna : stale?.stylists?.dyanna || null,
