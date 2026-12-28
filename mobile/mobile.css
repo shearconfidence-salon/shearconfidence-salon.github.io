@@ -281,3 +281,19 @@ html,body{background:#26242b;color:#eee8ef}
 #team h2{color:#8974b1}
 #salon h2{color:#789b69}
 #opening-times-title{color:#a86b9c}
+
+
+/* Logo and Facebook button float over the map; own translucent plum Maps button. */
+.map-stage{position:relative}
+/* Crop the top of the embed so Google's own white button is out of view. Bottom attribution stays. */
+.map-crop{overflow:hidden}
+.map-crop .location-map{height:calc(8.47rem + 56px);margin-top:-56px}
+@media(min-width:600px){.map-crop .location-map{height:calc(9.33rem + 56px)}}
+.map-stage .app-header{position:absolute;top:0;left:0;right:0;height:auto;padding:.45rem .6rem;background:none;backdrop-filter:none;border:0;pointer-events:none}
+.map-stage .app-header>a{pointer-events:auto}
+.map-stage .brand{gap:.35rem;text-shadow:0 1px 3px #000,0 0 6px #000}
+.map-stage .brand img{width:2.3rem;height:2.3rem}
+.map-stage .brand b{font-size:1.2rem}
+.map-stage .brand small{font-size:.48rem;margin-top:.15rem;color:#eee8ef}
+.map-open{position:absolute;left:.6rem;top:3.6rem;padding:.3rem .7rem;border:1px solid #a86b9c;border-radius:.6rem;background:rgba(96,59,90,.78);color:#fff;font-size:.72rem;font-weight:900;text-decoration:none}
+.map-open:hover,.map-open:focus{color:#fff}
