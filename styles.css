@@ -285,3 +285,9 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 #team h2{color:#8974b1}
 #salon h2{color:#789b69}
 #opening-times-title{color:#a86b9c}
+
+
+/* Match the mobile page: logo green, header background and text link. */
+.header .confidence{color:#20b900}
+.header{background:#2f2c34}
+.services~.text-link,#services .text-link{color:#94138a}
