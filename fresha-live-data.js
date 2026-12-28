@@ -88,6 +88,8 @@
         Number.isFinite(Number(rating.value)) && Number(rating.value) >= 0 && Number(rating.value) <= 5 &&
         Number.isFinite(Number(rating.count)) && Number(rating.count) >= 0;
       // Preserve the last-known rating/count markup whenever fresh Fresha data is unavailable.
+      const score = node.querySelector("[data-business-rating-value]");
+      if (validRating && score) score.textContent = "(" + Number(rating.value).toFixed(1) + ")";
       if (validRating && count) count.textContent = "(" + Number(rating.count).toLocaleString() + ")";
       if (validRating) node.setAttribute("aria-label", Number(rating.value).toFixed(1) + " out of 5 stars, " + Number(rating.count).toLocaleString() + " reviews on Fresha");
     });

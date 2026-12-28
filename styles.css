@@ -291,3 +291,8 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 .header .confidence{color:#20b900}
 .header{background:#2f2c34}
 .services~.text-link,#services .text-link{color:#94138a}
+
+
+/* Rating shown as (5.0) touching the first star, as on Fresha. */
+.business-review-score{display:inline-flex;align-items:center;gap:0}
+.business-review .business-review-value{font-size:.9rem;font-weight:900}
