@@ -1,0 +1,72 @@
+{
+  "dyanna": {
+    "reviews": [
+      {
+        "name": "Katarina V",
+        "service": "Perm",
+        "text": "DyAnna always does a superb job and she's fun to talk with! Thank you"
+      },
+      {
+        "name": "Nancy C",
+        "service": "Women's Haircut",
+        "text": "Everything was GREAT!"
+      },
+      {
+        "name": "Katarina V",
+        "service": "Women's Haircut with Shampoo and blow dry style",
+        "text": "DyAnna gives the best massage while washing your hair. She always gives me the perfect cut, perm, and/or style. She is a blessing when it comes to her pricing. That's why I give the tip, she humble, kind and deserves the tip. Thank you for all you do."
+      },
+      {
+        "name": "Barb D",
+        "service": "Women's Haircut",
+        "text": "Friendship"
+      },
+      {
+        "name": "Annette B",
+        "service": "2 services",
+        "text": "She's just AMAZING!"
+      },
+      {
+        "name": "Nancy C",
+        "service": "Women's Haircut",
+        "text": "Best place ever!"
+      }
+    ]
+  },
+  "michelle": {
+    "reviews": [
+      {
+        "name": "Charity B",
+        "service": "Brow",
+        "text": "Michelle is amazing at shaping my very difficult eyebrows. She nails it every time! Very friendly and kind."
+      },
+      {
+        "name": "Jesse P",
+        "service": "Men's Haircut",
+        "text": "Michelle is fantastic and she has my haircut records.."
+      },
+      {
+        "name": "John K",
+        "service": "Men's Haircut",
+        "text": "always a great experience"
+      },
+      {
+        "name": "Hallie M",
+        "service": "Women's Haircut with Shampoo and blow dry style",
+        "text": "Loved the conversation and how personable she was during the whole experience!"
+      },
+      {
+        "name": "Anne S",
+        "service": "Basic Color Root Touch-Up (roots only)",
+        "text": "Michelle always does a great job! Thank you"
+      },
+      {
+        "name": "Lisa B",
+        "service": "2 services",
+        "text": "Friendly environment, definitely always completely happy about my hair when it's done."
+      }
+    ],
+    "photoUrl": "https://cdn-partners-api.fresha.com/user-account-avatars/processed/2300199/full/8d9ecfe1-8c69-41d6-8baa-a59ce4beaf7a-1000023410.jpg?class=square512"
+  },
+  "updated": "2026-12-28"
+}
