@@ -296,3 +296,14 @@ details[open]>summary .accordion-chevron{transform:rotate(180deg)}
 /* Rating shown as (5.0) touching the first star, as on Fresha. */
 .business-review-score{display:inline-flex;align-items:center;gap:0}
 .business-review .business-review-value{font-size:.9rem;font-weight:900}
+
+
+
+/* Open/Closed status as a fifth square button: indicator light and word only. */
+.location-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.location-actions a.status-tile{background:#aaaaaa;border-color:#c4c4c4;color:#17171b}
+.location-actions a.status-tile>span:first-child,.location-actions a.status-tile[data-status]>span:first-child{width:.7rem;height:.7rem;border-radius:50%;background:#5c5c5c;border:1px solid #444}
+.location-actions a.status-tile[data-status="open"]{background:#405b3b;border-color:#789b69;color:#fff}
+.location-actions a.status-tile[data-status="open"]>span:first-child{background:#45c46b;border-color:#8be6a4}
+.location-actions{width:min(100%,24.3rem)}
+.location-details .location-actions a.status-tile{font-size:.66rem;gap:.3rem}
