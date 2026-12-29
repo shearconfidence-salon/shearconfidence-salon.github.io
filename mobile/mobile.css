@@ -306,10 +306,9 @@ html,body{background:#26242b;color:#eee8ef}
 
 
 /* Open/Closed status as a fifth square button: indicator light and word only. */
-.location-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
 .location-actions a.status-tile{background:#aaaaaa;border-color:#c4c4c4;color:#17171b}
 .location-actions a.status-tile>span:first-child,.location-actions a.status-tile[data-status]>span:first-child{width:.7rem;height:.7rem;border-radius:50%;background:#5c5c5c;border:1px solid #444}
 .location-actions a.status-tile[data-status="open"]{background:#405b3b;border-color:#789b69;color:#fff}
 .location-actions a.status-tile[data-status="open"]>span:first-child{background:#45c46b;border-color:#8be6a4}
-.location-actions{width:min(100%,18.2rem);gap:.45rem}
 .location-details .location-actions a.status-tile{font-size:.62rem;gap:.3rem}
+.location-actions a.status-tile[data-status="closed"]>span:first-child{background:#e5383b;border-color:#8f1d20}

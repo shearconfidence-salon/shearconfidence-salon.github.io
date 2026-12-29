@@ -194,7 +194,7 @@
   function applyStatus(state, source) {
     statusNodes.forEach((node) => {
       const text = node.querySelector("[data-business-status-text]");
-      if (text) text.textContent = state === "open" ? "Open" : "Closed";
+      if (text) text.textContent = state === "open" ? "Open" : "Hours";
       node.dataset.status = state;
       node.title = source;
     });
