@@ -36,6 +36,11 @@
   "michelle": {
     "reviews": [
       {
+        "name": "John K",
+        "service": "Men's Haircut",
+        "text": "she went out of her way to help me as I am handicapped and I appreciate that very pleasant person."
+      },
+      {
         "name": "Charity B",
         "service": "Brow",
         "text": "Michelle is amazing at shaping my very difficult eyebrows. She nails it every time! Very friendly and kind."
@@ -59,15 +64,10 @@
         "name": "Anne S",
         "service": "Basic Color Root Touch-Up (roots only)",
         "text": "Michelle always does a great job! Thank you"
-      },
-      {
-        "name": "Lisa B",
-        "service": "2 services",
-        "text": "Friendly environment, definitely always completely happy about my hair when it's done."
       }
     ],
     "photoUrl": "https://cdn-partners-api.fresha.com/user-account-avatars/processed/2300199/full/8d9ecfe1-8c69-41d6-8baa-a59ce4beaf7a-1000023410.jpg?class=square512",
     "photoFile": "assets/team/michelle-fresha-c4c5743dbc.jpg"
   },
-  "updated": "2026-12-29"
+  "updated": "2027-01-01"
 }
